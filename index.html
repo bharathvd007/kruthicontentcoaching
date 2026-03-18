@@ -931,35 +931,7 @@ function go(from) {
     if (!fd.commit) return alert('Please answer the commitment question.');
     fd.goal = g;
 
-    const whoMap = { creator: 'Content Creator', founder: 'Founder / Business Owner', professional: 'Professional / Expert', aspiring: 'Just starting out' };
-    const incomeMap = { below1: 'Below Rs 50K', '50k_1l': 'Rs 50K - Rs 1L', '1l_3l': 'Rs 1L - Rs 3L', '3lplus': 'Rs 3L+' };
-    const urgencyMap = { now: 'Right now', week: 'This week or next', exploring: 'Just exploring' };
-    const commitMap = { yes: '100% Yes - serious and ready', mostly: 'Mostly yes - working on consistency' };
-
-    const msg = `Hi Bharath! I just filled your brand coaching form. Here are my details:
-
-Name: ${fd.name}
-WhatsApp: +91${fd.phone}
-Instagram: ${fd.social || 'Not provided'}
-What I do: ${fd.niche || 'Not provided'}
-
-I am a: ${whoMap[fd.who] || fd.who}
-
-What is stopping me:
-${fd.problems.map(p => '- ' + p).join('\n')}
-
-Monthly income: ${incomeMap[fd.income] || fd.income}
-Ready to start: ${urgencyMap[fd.urgency] || fd.urgency}
-
-My 6-month goal:
-${fd.goal}
-
-Commitment: ${commitMap[fd.commit] || fd.commit}
-
-Looking forward to connecting!`;
-
-    const waURL = 'https://wa.me/917619397068?text=' + encodeURIComponent(msg);
-    window.open(waURL, '_blank');
+    // All data saved in fd. WhatsApp opens ONLY when user clicks button on step 6.
   }
   showStep(from + 1);
 }
